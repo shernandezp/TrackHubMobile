@@ -37,6 +37,7 @@ public static class Constants
     public const string AccessToken = "access_token";
     public const string RefreshToken = "refresh_token";
     public const string RememberedEmail = "remembered_email";
+    public const string SignedInEmail = "signed_in_email";
     /// <summary>
     /// Only ever cleared: earlier builds stored the account password here, and an upgrade has to
     /// remove what they left behind.

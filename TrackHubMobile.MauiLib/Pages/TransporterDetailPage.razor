@@ -47,7 +47,8 @@
                 @if (attributes?.Mileage is { } mileage)
                 {
                     <div class="metric-tile">
-                        <span class="metric-value">@mileage.ToString("N0")</span>
+                        @* Mileage arrives in metres *@
+                        <span class="metric-value">@((mileage / 1000).ToString("N0"))</span>
                         <span class="metric-label">@LRM["Odometer"] · km</span>
                     </div>
                 }

@@ -323,3 +323,8 @@ a:hover, .btn-link:hover {
     color: var(--text-primary) !important;
     display: inline-block !important;
 }
+
+/* Leaflet blends tiles with plus-lighter, which draws white seams where tiles overlap at fractional pixel ratios. */
+.leaflet-container .leaflet-tile-pane img.leaflet-tile {
+    mix-blend-mode: normal;
+}

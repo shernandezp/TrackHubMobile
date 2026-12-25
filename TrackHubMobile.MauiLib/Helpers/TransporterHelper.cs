@@ -75,6 +75,9 @@ public class TransporterHelper(ILocalizationResourceManager localization) : ITra
         _ => localization[filter.ToString()]
     };
 
+    // Geocoded addresses often end with the city already.
     public string GetLocation(PositionVm unit)
-        => string.Join(", ", new[] { unit.Address, unit.City }.Where(part => !string.IsNullOrWhiteSpace(part)));
+        => string.IsNullOrWhiteSpace(unit.Address) ? unit.City ?? string.Empty
+            : string.IsNullOrWhiteSpace(unit.City) || unit.Address.Contains(unit.City, StringComparison.OrdinalIgnoreCase) ? unit.Address
+            : $"{unit.Address}, {unit.City}";
 }

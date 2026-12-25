@@ -15,6 +15,8 @@ public class MainActivity : MauiAppCompatActivity
         // The OS snapshots the foreground screen on every background transition and keeps it on
         // disk for the recents preview. This app's screens carry fleet positions, and its login
         // screen can have the password revealed.
+#if !DEBUG
         Window?.AddFlags(WindowManagerFlags.Secure);
+#endif
     }
 }

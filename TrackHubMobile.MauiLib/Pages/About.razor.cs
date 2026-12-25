@@ -17,4 +17,5 @@ namespace TrackHubMobile.Pages;
 
 public partial class About
 {
+    protected override async Task OnInitializedAsync() => await ViewModel.LoadAsync();
 }

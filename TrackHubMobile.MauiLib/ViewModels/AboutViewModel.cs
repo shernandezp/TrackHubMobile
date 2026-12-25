@@ -13,10 +13,17 @@
 //  limitations under the License.
 //
 
+using TrackHubMobile.Interfaces.Services;
+using TrackHubMobile.Utils;
+
 namespace TrackHubMobile.ViewModels;
 
-public partial class AboutViewModel(IAppInfo appInfo) : BaseViewModel("About")
+public partial class AboutViewModel(IAppInfo appInfo, IStorage storage) : BaseViewModel("About")
 {
+    public string? SignedInAs { get; private set; }
+
+    public async Task LoadAsync() => SignedInAs = await storage.GetSecure(Constants.SignedInEmail);
+
     public string AppName => appInfo.Name;
     public string Version => appInfo.VersionString;
     public string Build => appInfo.BuildString;

@@ -348,6 +348,9 @@
   <data name="Contact" xml:space="preserve">
     <value>Contacto</value>
   </data>
+  <data name="SignedInAs" xml:space="preserve">
+    <value>Sesión iniciada como</value>
+  </data>
   <data name="Developer" xml:space="preserve">
     <value>Desarrollador</value>
   </data>
