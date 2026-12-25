@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources>
     <color name="colorPrimary">#512BD4</color>
-    <color name="colorPrimaryDark">#2B0B98</color>
+    <!-- The status bar matches the page background -->
+    <color name="colorPrimaryDark">#F0F2F5</color>
     <color name="colorAccent">#2B0B98</color>
 </resources>

@@ -71,7 +71,13 @@ public class Authentication(
                 return DescribeTokenError(content);
             }
 
-            return await StoreTokensAsync(content) is null ? localization["SignInFailed"] : null;
+            if (await StoreTokensAsync(content) is null)
+            {
+                return localization["SignInFailed"];
+            }
+
+            await storage.SetSecure(Constants.SignedInEmail, email);
+            return null;
         }
         catch
         {
@@ -100,6 +106,7 @@ public class Authentication(
 
             storage.ClearSecure(Constants.AccessToken);
             storage.ClearSecure(Constants.RefreshToken);
+            storage.ClearSecure(Constants.SignedInEmail);
 
             // Best effort: the local session is already gone even if the server call fails
             await RevokeTokenAsync(accessToken);

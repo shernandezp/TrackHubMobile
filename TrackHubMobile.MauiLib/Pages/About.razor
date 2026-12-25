@@ -20,6 +20,16 @@
         </div>
     </div>
 
+    @if (!string.IsNullOrEmpty(ViewModel.SignedInAs))
+    {
+        <div class="about-card">
+            <div class="about-row">
+                <span class="about-label">@LRM["SignedInAs"]</span>
+                <span class="about-value">@ViewModel.SignedInAs</span>
+            </div>
+        </div>
+    }
+
     <div class="about-card">
         <p class="about-description">@LRM["AboutDescription"]</p>
     </div>

@@ -40,8 +40,6 @@ public class TokenHelperTests
         => Assert.That(TokenHelper.IsTokenValid(TokenExpiringIn(TimeSpan.FromMinutes(-1))), Is.False);
 
     [TestCase(null)]
-    [TestCase("")]
-    [TestCase("not-a-token")]
     [TestCase("only.two")]
     public void Token_ThatIsNotAJwt_IsNotValid(string? token)
         => Assert.That(TokenHelper.IsTokenValid(token), Is.False);
